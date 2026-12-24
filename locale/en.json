@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Strata status",
+    "description": "Shows the local Strata inference engine's live state — Idle, Reading (prefill), Generating, Queued or Error — as a colored dot and label in the dock below the chat box, to the right of the context-usage meter. The Host probes the engine's HTTP status endpoint every pollIntervalMs (default 1.2s) and stops probing while no page is open; the badge tooltip adds phase, queue depth, token counts, decode speed, and the model with its context capacity. Error means the probe failed, which includes a stopped inference service or a wrong API key."
+  }
+}

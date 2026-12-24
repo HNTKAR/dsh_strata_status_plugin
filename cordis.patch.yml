@@ -1,0 +1,22 @@
+# strata-status: a colored live-state badge for the local Strata engine.
+- insert:
+    - id: strata-status
+      name: '@local/strata-status'
+      config:
+        # Strata HTTP origin (the OpenAI-compatible server `strata launch` starts).
+        baseUrl: http://127.0.0.1:8080
+        # The endpoint whose `live` block carries the engine state and counters.
+        statusPath: /metrics
+        # The Host resolves this credential reference through DSH's credential
+        # store first, falling back to the Host process environment — the same
+        # named reference a strata model provider's apiKeyEnv uses, so with that
+        # provider configured no extra setup is needed. Set apiKey directly to override.
+        apiKeyEnv: STRATA_API_KEY
+        # apiKey: ''
+        # Milliseconds between probes. The badge polls the Host route on the same beat.
+        pollIntervalMs: 1200
+        # One probe gets this much time before it counts as Error.
+        probeTimeoutMs: 2500
+        # Probing stops this long after the last page polled, and resumes on the
+        # next poll. Set 0 to keep probing always.
+        idleTimeoutMs: 90000
